@@ -1,0 +1,272 @@
+---
+title: "Omic Viewer — Participant Worksheet"
+subtitle: "DII Bioinformatics Club · hands-on session"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    embed-resources: true
+---
+
+Welcome! This worksheet walks you through everything you'll do in the session. Each
+**Your turn** box matches a pause point in the presentation — work through it at your
+own pace, and flag one of us if you get stuck.
+
+> **What you'll achieve today**
+> Open a finished RNA-seq analysis, find your gene of interest, chase a pathway and its
+> regulators, export a shareable report — then draft the input files for a real dataset
+> of your own.
+
+---
+
+## Before you arrive — get the app open
+
+You need the Omic Viewer running on your laptop. Pick the route that matches you and
+**do it before the session**, not on the day.
+
+**If you're at LIH** — go to the sign-in link we sent and log in with your usual LIH
+credentials. Nothing to install.
+
+**If you're not at LIH** — run it locally with Docker. Follow the setup guide we sent
+(≈15–20 min, mostly the Docker install) and have the dataset `.rds` file to hand. A local
+container starts with an **empty** project table, so you'll load the dataset through the
+upload panel (Step 2 below).
+
+Bring a laptop either way.
+
+---
+
+## Part A — Explore the app
+
+A note on the sidebar: when the app opens, only **`Project Select`** and
+**`Prepare & Run Pipeline`** are visible. The other tabs stay hidden **until a project
+loads** — then all of them appear. That's the whole idea: one file in, everything populates.
+
+### Your turn 1 — load the project
+
+::: {.callout-note icon=false}
+## 🧪 Get the app open
+1. Go to **`Project Select`**.
+2. **LIH route:** click the row for **RNA Seq of GCLC deficient NK cells**, then press **`Load Selected`**.
+3. **Docker route:** expand **`Upload a new project`** → **`Browse…`** → choose the `.rds` file → **`Upload & Load`**.
+4. Watch the analysis tabs appear down the left-hand side.
+
+**The dataset in one line:** NK cells from GCLC-knockout vs control mice, stimulated with
+IL-15 for 0h or 24h. Groups: **WT_0h, WT_24h, KO_0h, KO_24h** (3 replicates each).
+Comparisons available: `KO_24h_vs_KO_0h`, `KO_vs_WT_0h`, `KO_vs_WT_24h`, `WT_24h_vs_WT_0h`.
+:::
+
+### Your turn 2 — Volcano: read it, export a signature
+
+We'll use the comparison **`KO_vs_WT_24h`** — the knockout effect under stimulation.
+
+::: {.callout-note icon=false}
+## 🧪 Volcano → a signature file
+1. Open **`Volcano`**. Note the sub-tabs: *Static (EnhancedVolcano)*, *Interactive (ggplotly)*, *MA Plot*, *DEG Summary* — skim them to read the overall DE landscape.
+2. Under **Comparison**, select **`KO_vs_WT_24h`**.
+3. Under **`Gene signature thresholds`**, set **`Max ▲ up`** / **`Max ▼ down`**. The table **"Significant Genes — signature preview"** updates live to show exactly what will be exported (columns `comparison, symbol, direction, lfc, padj, pi_score`).
+4. *(Optional)* tick **`Show gene labels`** to see symbols on the Static plot.
+5. In the **`Export`** panel, click **`Signature Parquet`** to download the signature.
+
+> The same **`Export`** panel has **Presentation / Publication** toggles with **PNG / SVG**
+> buttons for the *plot image*, and a **`Data CSV`** button — these are separate from the
+> signature export above.
+:::
+
+### Your turn 3 — Gene Plots: find your own gene
+
+::: {.callout-note icon=false}
+## 🧪 Gene Plots
+1. Open **`Gene Plots`**.
+2. Pull up **your own gene of interest**.
+3. Read its **per-sample expression** across the four groups — **WT_0h / WT_24h / KO_0h / KO_24h** — with the significance bars and the DE stats table (genes are ranked by **π-score**).
+
+**Talk it over:** does your gene move the way you'd expect between the genotypes and timepoints?
+:::
+
+### Your turn 4 — structure: PCA + a heatmap
+
+::: {.callout-note icon=false}
+## 🧪 PCA and Heatmaps
+1. Open **`PCA`**. Colour by **Group** — do **WT_0h / WT_24h / KO_0h / KO_24h** separate the way the biology predicts? Try colouring by **Genotype** and **Treatment** too.
+2. Open **`Heatmaps`**. Build a heatmap from a gene set and read the pattern across the four groups.
+
+**Talk it over:** does the structure match the experiment's design, or is anything surprising?
+:::
+
+### Your turn 5 — pathways, regulators & sending between tabs
+
+This is where the app stops being a set of separate plots: a finding in one tab can be
+**sent into another**.
+
+::: {.callout-note icon=false}
+## 🧪 GSEA → ChEA3 → Gene Plots, and String → Heatmaps
+Still on **`KO_vs_WT_24h`**:
+
+1. Open **`GSEA Overview`**, pick an enriched gene set, then view its **`GSEA Barcode`**.
+2. Open **`ChEA3`** and look at the top-ranked transcription factors. **Send a candidate TF across to `Gene Plots`** and look at its own per-sample expression.
+3. Open **`String`** for your gene set, then **send those genes across to `Heatmaps`** and read their pattern across the four groups.
+
+**The point:** one result feeds the next — you're building a thread, not just viewing tabs.
+**Hold this question:** what looks like it's driving the knockout response under stimulation?
+:::
+
+### Your turn 6 — make a report
+
+::: {.callout-note icon=false}
+## 🧪 Export
+1. Click **`Download HTML Report`** (below the tab list).
+2. Open it — it's self-contained: no app or server needed to view it later.
+3. Skim the **`AI Summary`** tab so you've seen the format.
+
+⚠️ Treat AI output as **hypotheses to verify**, and **de-identify / check governance**
+before pasting anything into an external model.
+:::
+
+---
+
+## Part B — Prepare your own data
+
+You've seen the payoff. Now: how does a dataset actually *get into* the viewer? The whole
+path is driven by **three small files**, and an AI guide can draft them with you.
+
+### The three input files (reference)
+
+**1. `samplesheet.csv`** — one row per sample.
+
+| Column | What it is |
+|---|---|
+| `sample` | unique sample name |
+| `fastq_1`, `fastq_2` | paths to the read files (`fastq_2` blank if single-end) |
+| `strandedness` | usually `auto` |
+| `Genotype`, `replicate` | metadata used to build group labels |
+| `Group` | the group label used in comparisons |
+
+*Example (generic — just to show the shape):*
+
+```
+sample,fastq_1,fastq_2,strandedness,Genotype,replicate,Group
+wt_rep1,wt_rep1_R1.fastq.gz,wt_rep1_R2.fastq.gz,auto,WT,1,WT
+mut_rep1,mut_rep1_R1.fastq.gz,mut_rep1_R2.fastq.gz,auto,Mutant,1,Mutant
+```
+
+**2. `contrasts.csv`** — one row per comparison. A contrast is **target vs reference**:
+`reference` is the baseline, `target` is what you compare against it. The `id` becomes the
+comparison name shown in the app.
+
+| Column | What it is |
+|---|---|
+| `id` | comparison name (shown in the app) |
+| `variable` | the column to compare on (e.g. `Group`) |
+| `reference` | baseline level |
+| `target` | level compared against baseline |
+| `blocking` | optional batch/pairing variable |
+
+*Example (generic):*
+
+```
+id,variable,reference,target,blocking
+Mutant_vs_WT,Group,WT,Mutant,
+```
+
+**3. `viewer_meta.yaml`** — display and analysis settings: project name/title/description,
+species, genotype/treatment labels, group order and colours, the GSEA collections to run,
+and the methods text.
+
+### The exercise
+
+::: {.callout-important icon=false}
+## 🧬 Build the inputs for GSE222878
+
+Here's a short description of a real published experiment. Working from that description
+**and the AI guide**, produce the three input files — no HPC needed to draft them.
+**This is the same dataset you explored in Part A** — so now you're reconstructing the input
+files that built the project you've been clicking through.
+
+**Steps**
+
+1. On the **`Prepare & Run Pipeline`** tab, download **`prepare_inputs_skills.md`** ("Download input-prep guide (.md)").
+2. Drop it into your AI assistant (Claude, Copilot, Cursor…).
+3. Work through its four-phase interview (samplesheet → contrasts → YAML), correcting each draft as it goes.
+4. You should end with:
+   - `samplesheet_<PROJECT>.csv`
+   - `contrasts_<PROJECT>.csv`
+   - `viewer_meta_<PROJECT>.yaml`
+5. Open the **SLURM script** (`run_nextflow_rnaseq_template.sh`) and read the numbered stages together so you recognise each one.
+
+**We stop before submitting.** Actually running the pipeline on the HPC is a task for another day.
+:::
+
+::: {.callout-tip icon=false}
+## The experiment (GSE222878)
+
+Natural killer (NK) cells depend on glutathione — a major cellular antioxidant — to cope
+with oxidative stress. To test how much this matters, the study used a **mouse** model in
+which the enzyme needed to make glutathione (the catalytic subunit of glutamate-cysteine
+ligase, *Gclc*) is deleted **specifically in NK cells**.
+
+- **Two genotypes:** *control* mice (*Gclc^fl/fl^*) and *NK-specific knockout* mice
+  (*Gclc^fl/fl^ Ncr1-Cre⁺*), where the *Ncr1* promoter restricts the deletion to NK cells.
+- **Two conditions:** splenic NK cells were profiled by RNA-seq **unstimulated (0h)** and
+  after **24h of IL-15 stimulation**.
+- **Replicates:** three mice per genotype × condition.
+
+**The team's questions:** what does losing glutathione do to NK cells *at rest*, and
+*after* IL-15 stimulation? And what does IL-15 stimulation do *within* each genotype?
+
+**Your job:** turn this into a `samplesheet.csv` (define your sample names, genotype,
+condition and group labels), a `contrasts.csv` (one comparison per question above — decide
+which is the *reference* and which is the *target*), and a `viewer_meta.yaml`. Let the AI
+guide interview you through it.
+
+*Source: Guerra L, Grusdat M, Kobayashi T, Longworth J, et al. "Glutathione is critical
+for NK cell-mediated immunity." Cell Reports (2026). CC BY 4.0.
+<https://www.cell.com/cell-reports/fulltext/S2211-1247(26)00064-1>*
+:::
+
+> **Note for a real run:** the sample descriptions above are enough to *design* the files.
+> To actually run the pipeline you'd also need the per-sample FASTQ (or SRA run) accessions
+> for the `fastq_1` / `fastq_2` columns — confirm the GEO accession (**GSE222878**) and pull
+> the exact run list from the GEO/SRA record.
+
+### Where does the FASTQ come from?
+
+For a real run, you'd get raw reads from your **sequencing facility** or from a **public
+repository**. Downloading from a repository looks like this (shown for reference — you won't
+run it today):
+
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
+BiocManager::install("SRAdb")
+library(SRAdb)
+
+# Downloads/updates the SRAmetadb sqlite file (large, ~a few GB, one-time)
+sqlfile <- getSRAdbFile()
+sra_con <- dbConnect(SQLite(), sqlfile)
+
+# Fetch the FASTQ file(s) for a run accession
+getSRAfile(in_acc = "SRR23078076", sra_con = sra_con,
+           fileType = "fastq", destDir = "SRR23078076_fastq")
+```
+
+---
+
+## Cheat-sheet — which tab does what
+
+| I want to… | Tab |
+|---|---|
+| Find a gene / see up- & down-regulation | `Volcano` |
+| Compare DEG overlap across comparisons | `UpSet` |
+| See per-sample expression for a gene | `Gene Plots` |
+| Check whether samples group as expected | `PCA`, `Correlation` |
+| See patterns across a gene set | `Heatmaps` |
+| Find enriched pathways / gene sets | `GSEA Overview`, `GSEA Barcode`, `KEGG` |
+| Find candidate driver transcription factors | `ChEA3` |
+| See an interaction network | `String` |
+| Read the methods / export everything | `Methods`, `AI Summary`, `Download HTML Report` |
+
+---
+
+*Questions during or after the session — Joseph & Oliver.*

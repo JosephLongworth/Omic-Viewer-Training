@@ -1,0 +1,292 @@
+---
+title: "Omic Viewer"
+subtitle: "Explore your RNA-seq — prepare once, explore endlessly"
+author: "Joseph Longworth · DII / EMI · LIH"
+date: "7 July 2026"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    logo: dii_logo.png
+    slide-number: c/t
+    width: 1280
+    height: 720
+    incremental: false
+    transition: fade
+    footer: "DII Bioinformatics Club · Omic Viewer"
+---
+
+## What you'll be able to do by 16:00 {.smaller}
+
+By the end of this session you should be able to, on your own:
+
+- Open a finished RNA-seq analysis in the app and **find your gene of interest**
+- Build a **heatmap**, run down an **enriched pathway**, and see which **transcription factors** might be driving a response
+- Send a finding from one view into another — **one result feeds the next**
+- Export a **shareable HTML report**, and understand **how your own data gets in**
+
+::: notes
+Set expectations: two halves. First we play in the app (most of the time). Then we look under the hood at how data gets prepared. Nobody needs to touch an HPC today.
+:::
+
+## {background-image="figures/fig_problem.png" background-size="contain" background-color="#ffffff"}
+
+## One idea, two halves {.smaller}
+
+[The whole session]{.kicker}
+
+::: {.columns}
+::: {.column width="50%"}
+### Part A — Explore
+Play inside the app on a real dataset. Find genes, pathways, regulators; export a report.
+:::
+::: {.column width="50%"}
+### Part B — Prepare
+See how *your* data gets in. Turn a plain description of an experiment into the files a pipeline needs.
+:::
+:::
+
+*Prepare once, explore endlessly.*
+
+# Part A — Explore {background-color="#5A0024"}
+
+## How do you explore a result today? {.ask}
+
+[Discussion]{.kicker}
+
+When a collaborator sends you a differential-expression result…
+
+- How do you currently look for your favourite gene?
+- What do you do when you want *one more* comparison?
+
+## Getting in — two routes {.smaller}
+
+You need the app open on your laptop. You did this before today:
+
+- **On the LIH network** — log in, launch Omic Viewer. The project is already there.
+- **Off-network (Docker)** — run it locally; load the dataset via the upload panel.
+
+::: {.fragment}
+Notice the sidebar: at first only **`Project Select`** and **`Prepare & Run Pipeline`** are visible. Every other tab is hidden **until a project loads** — then all 15 appear. *One file in, everything populates.*
+:::
+
+::: notes
+This "tabs appear" moment is the single best demonstration of the core idea. Do it live.
+:::
+
+## Your turn — get the app open {.hands-on background-color="#2A4662"}
+
+[Hands-on · Pause point 1]{.kicker}
+
+1. In **`Project Select`**, click the row for **RNA Seq of GCLC deficient NK cells** → press **`Load Selected`**.
+   *(Docker users: **`Upload a new project`** → **`Browse…`** → pick the `.rds` → **`Upload & Load`**.)*
+2. Watch the analysis tabs appear down the left.
+3. The biology in one line: **NK cells, GCLC-knockout vs control, ± IL-15 (0h / 24h)** — four comparisons, three replicates each.
+
+**Checkpoint:** everyone has the project loaded before we move on.
+
+## {background-image="figures/fig_modalities.png" background-size="contain" background-color="#ffffff"}
+
+## {background-image="figures/fig_demo_de.png" background-size="contain" background-color="#ffffff"}
+
+## Your turn — Volcano: read it, export a signature {.hands-on background-color="#2A4662"}
+
+[Hands-on · Pause point 2]{.kicker}
+
+Working with comparison **`KO_vs_WT_24h`** (knockout effect under stimulation):
+
+1. **`Volcano`** → skim the sub-tabs (*Static*, *Interactive*, *MA Plot*, *DEG Summary*) to read the landscape.
+2. Under **`Gene signature thresholds`**, set **`Max ▲ up`** / **`Max ▼ down`** — the **"Significant Genes — signature preview"** table updates live to show exactly what will be exported.
+3. In the **`Export`** panel, click **`Signature Parquet`** to download the signature.
+
+*(The **Presentation / Publication** PNG / SVG buttons export the plot image — separate from the signature.)*
+
+## Your turn — Gene Plots: find your gene {.hands-on background-color="#2A4662"}
+
+[Hands-on · Pause point 3]{.kicker}
+
+1. Open **`Gene Plots`**.
+2. Pull up **your own gene of interest**.
+3. Read its **per-sample expression** across the four groups — **WT_0h / WT_24h / KO_0h / KO_24h** — with significance bars and the DE stats table (genes ranked by **π-score**).
+
+**Talking point:** does your gene move the way you'd expect between genotypes and timepoints?
+
+## {background-image="figures/fig_demo_structure.png" background-size="contain" background-color="#ffffff"}
+
+## Your turn — PCA + a heatmap {.hands-on background-color="#2A4662"}
+
+[Hands-on · Pause point 4]{.kicker}
+
+1. Open **`PCA`**. Colour by **Group** — do **WT_0h / WT_24h / KO_0h / KO_24h** sit where you'd expect?
+2. Open **`Heatmaps`**. Build a heatmap from a gene set and read the pattern across the four groups.
+
+**Talking point:** does the structure match the experiment's design, or is something surprising?
+
+## {background-image="figures/fig_demo_enrichment.png" background-size="contain" background-color="#ffffff"}
+
+## {background-image="figures/fig_demo_chea3.png" background-size="contain" background-color="#ffffff"}
+
+## Your turn — pathways, regulators & sending between tabs {.hands-on background-color="#2A4662"}
+
+[Hands-on · Pause point 5]{.kicker}
+
+Still on **`KO_vs_WT_24h`**:
+
+1. **`GSEA Overview`** → pick an enriched set → view its **`GSEA Barcode`**.
+2. **`ChEA3`** → note the top transcription factors, then **send a candidate TF to `Gene Plots`** to see its own per-sample expression.
+3. **`String`** → open the network, then **send those genes to `Heatmaps`** to see their pattern across the four groups.
+
+**The point:** one finding *feeds the next* — you're building a thread, not just viewing tabs.
+
+## {background-image="figures/fig_demo_crossmodule.png" background-size="contain" background-color="#ffffff"}
+
+## Exports — take it with you {.smaller}
+
+- **`Download HTML Report`** (below the tab list) — a self-contained, interactive snapshot you can email or archive.
+- **`Methods`** — auto-generated methods text from the stored metadata.
+- **`AI Summary`** — the whole analysis as a markdown file that opens with an expert prompt, ready to paste into any chat model.
+
+::: {.fragment}
+⚠️ Treat AI output as **hypotheses to verify**. ⚠️ **De-identify** and check governance before pasting anything external.
+:::
+
+## {background-image="figures/fig_demo_ai.png" background-size="contain" background-color="#ffffff"}
+
+## Your turn — make a report {.hands-on background-color="#2A4662"}
+
+[Hands-on · Pause point 6]{.kicker}
+
+1. Click **`Download HTML Report`**.
+2. Open it — notice it stands alone (no app, no server needed).
+3. Skim the **`AI Summary`** tab so you've seen the format — but read the two warnings on the page first.
+
+**That's Part A.** You've gone from a file to your own findings — and sent them between views — then exported.
+
+# Part B — How your data gets in {background-color="#5A0024"}
+
+## Where did that project *come from*? {.ask}
+
+[Discussion]{.kicker}
+
+The app felt instant. But something had to happen first —
+
+- Where do you think the alignment and statistics actually run?
+- Why not on your laptop?
+
+## {background-image="figures/fig_architecture.png" background-size="contain" background-color="#ffffff"}
+
+## HPC & SLURM — the short version {.smaller}
+
+- An **HPC** (high-performance computing cluster) is a big shared pool of machines. Heavy jobs — aligning millions of reads — run there, not on a laptop.
+- You don't run things interactively; you **submit a job** and the scheduler finds it a slot.
+- **SLURM** is that scheduler: `sbatch my_job.sh` hands it your script; it queues, runs, and parallelises the work across nodes.
+
+::: notes
+Keep this conceptual. The audience are wet-lab biologists — the goal is that "HPC" and "SLURM" stop being black boxes, not that they can write batch scripts today.
+:::
+
+## {background-image="figures/fig_pipeline_stages.png" background-size="contain" background-color="#ffffff"}
+
+## Nextflow & nf-core {.smaller}
+
+- **Nextflow** runs multi-step analysis **pipelines** reproducibly.
+- **nf-core** is a library of community-standard pipelines. We use two:
+  - **`nf-core/rnaseq`** — STAR align + Salmon quantify → counts.
+  - **`nf-core/differentialabundance`** — DESeq2 + GSEA, driven by your contrasts.
+- Same pipeline, same versions, every time — that's the "reproducible" part.
+
+## The 3-step path {.smaller}
+
+[Getting your data in]{.kicker}
+
+1. **`run_nextflow_rnaseq_template.sh`** — full pipeline: align → DE → GSEA.
+2. **`build_omic_viewer_project.R`** — packages it all into one project file.
+3. **Load in app** — seconds.
+
+::: {.fragment}
+*(Re-running only the packaging later? `run_build_omic_viewer_template.sh` skips the pipelines.)*
+:::
+
+## {background-image="figures/fig_3step.png" background-size="contain" background-color="#ffffff"}
+
+
+## {background-image="figures/fig_build_steps.png" background-size="contain" background-color="#ffffff"}
+
+## Three input files define everything {.smaller}
+
+::: {.columns}
+::: {.column width="33%"}
+**`samplesheet.csv`**
+one row per sample — files, group, replicate
+:::
+::: {.column width="33%"}
+**`contrasts.csv`**
+one row per comparison — target vs reference
+:::
+::: {.column width="33%"}
+**`viewer_meta.yaml`**
+labels, colours, GSEA collections, methods
+:::
+:::
+
+Everything you saw today traces back to these three files.
+
+## An AI guide writes them with you {.smaller}
+
+**`prepare_inputs_skills.md`** — download it from the **`Prepare & Run Pipeline`** tab.
+
+- Drop it into your AI assistant (Claude, Copilot, Cursor…).
+- It **interviews you** one question at a time — samples, groups, comparisons.
+- It **drafts each file** for you to correct — never asks you to write CSV by hand.
+- You still provide the FASTQ paths; it does the rest.
+
+## Your turn — build a real dataset's inputs {.hands-on background-color="#2A4662"}
+
+[Hands-on · Pause point 7 — the main exercise]{.kicker}
+
+You'll get a description of a real experiment (**GSE222878**) — in fact **the same NK-cell dataset you explored today** (Guerra et al., *Cell Reports* 2026). Using **`prepare_inputs_skills.md`** in your AI assistant, produce:
+
+1. **`samplesheet_<PROJECT>.csv`**
+2. **`contrasts_<PROJECT>.csv`**
+3. **`viewer_meta_<PROJECT>.yaml`**
+
+Then read the **SLURM script** together so each stage is recognisable.
+
+**We stop before submitting** — running it on the HPC is a task for another day.
+
+## Where does the FASTQ come from? {.smaller}
+
+For a real run you'd get raw reads from your **sequencing facility**, or from a **public repository**.
+
+Downloading from a repository (example, for reference — *not* for today):
+
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
+BiocManager::install("SRAdb")
+library(SRAdb)
+sqlfile <- getSRAdbFile()               # large one-time download (a few GB)
+sra_con <- dbConnect(SQLite(), sqlfile)
+getSRAfile(in_acc = "SRR23078076", sra_con = sra_con,
+           fileType = "fastq", destDir = "SRR23078076_fastq")
+```
+
+## Wrap-up {.smaller}
+
+- The Omic Viewer is a **framework to build on** — more organisms, single-cell, spatial, new methods… your requests.
+- **Beta testers wanted** for the AI data-prep guide.
+- **Feedback & feature requests** → the in-app **`Submit Feedback`** link (GitLab).
+- Want your own dataset in the viewer? **Ask us.**
+
+*Prepare once · explore endlessly · export and reason over the results.*
+
+## Thank you {.smaller}
+
+[DII Bioinformatics Club]{.kicker}
+
+**Joseph Longworth**
+DII / EMI · Luxembourg Institute of Health
+
+Questions, or a dataset you'd like to see loaded — come and find me.
+
+::: {style="font-size: 0.5em; margin-top: 1em;"}
+Dataset: Guerra L, Grusdat M, Kobayashi T, Longworth J, et al. "Glutathione is critical for NK cell-mediated immunity." *Cell Reports* (2026). GSE222878. <https://www.cell.com/cell-reports/fulltext/S2211-1247(26)00064-1>
+:::

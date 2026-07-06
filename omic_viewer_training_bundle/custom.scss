@@ -1,0 +1,78 @@
+/*-- scss:defaults --*/
+
+// LIH / DII brand palette
+$wine:   #5A0024;  // primary — headings
+$orange: #F04E37;  // accent — links, emphasis
+$navy:   #2A4662;  // hands-on sections
+$ink:    #2b2722;
+$paper:  #ffffff;
+
+// Fonts (safe web stacks; swap for LIH brand fonts if installed)
+$font-family-sans-serif: "Source Sans Pro", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif !default;
+$presentation-font-size-root: 34px;
+
+// reveal.js theme variables
+$body-bg: $paper;
+$body-color: $ink;
+$link-color: $orange;
+$link-color-hover: lighten($orange, 8%);
+$selection-bg: rgba($orange, .25);
+
+$presentation-heading-color: $wine;
+$presentation-heading-font-weight: 700;
+
+/*-- scss:rules --*/
+
+.reveal h1, .reveal h2, .reveal h3 { letter-spacing: -.01em; }
+.reveal h1 { font-size: 2.0em; }
+.reveal h2 { font-size: 1.35em; }
+
+// subtle accent for the running "kicker" text
+.reveal .kicker {
+  color: $orange;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: .5em;
+  font-weight: 700;
+}
+
+// strong emphasis picks up the accent
+.reveal strong { color: $wine; }
+.reveal .accent { color: $orange; }
+
+// pill for exact UI labels the audience will click
+.reveal code, .reveal .ui {
+  background: rgba($wine, .06);
+  color: $wine;
+  padding: .06em .35em;
+  border-radius: .3em;
+  font-size: .9em;
+}
+
+// ---- Hands-on ("pause point") slides: navy background, light text ----
+.reveal section.hands-on {
+  color: #f4f6f8;
+}
+.reveal section.hands-on h1,
+.reveal section.hands-on h2,
+.reveal section.hands-on h3 {
+  color: #ffffff;
+}
+.reveal section.hands-on .kicker { color: #ffd7cf; }
+.reveal section.hands-on strong { color: #ffd7cf; }
+.reveal section.hands-on code,
+.reveal section.hands-on .ui {
+  background: rgba(255,255,255,.14);
+  color: #ffffff;
+}
+.reveal section.hands-on a { color: #ffd7cf; }
+
+// ---- Audience-question slides ----
+.reveal section.ask h2 { color: $orange; }
+.reveal section.ask { font-style: italic; }
+
+// tighten list spacing a touch
+.reveal ul { line-height: 1.35; }
+
+// footer / attribution
+.reveal .slide-number { color: rgba($wine, .6); }
