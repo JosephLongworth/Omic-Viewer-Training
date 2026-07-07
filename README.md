@@ -67,6 +67,13 @@ Guerra L, Grusdat M, Kobayashi T, Longworth J, et al. "Glutathione is critical
 for NK cell-mediated immunity." *Cell Reports* (2026). GSE222878.
 <https://www.cell.com/cell-reports/fulltext/S2211-1247(26)00064-1>
 
+## License
+
+These training materials are released under the
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+license — see [`LICENSE`](LICENSE). You are free to share and adapt them,
+including for commercial use, as long as you give appropriate credit.
+
 ---
 
 *Questions — Joseph Longworth (DII / EMI · Luxembourg Institute of Health).*
