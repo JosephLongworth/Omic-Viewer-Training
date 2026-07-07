@@ -429,23 +429,16 @@ Joseph Longworth · DII / EMI · LIH
 </ul></li>
 <li>Same pipeline, same versions, every time — that’s the “reproducible” part.</li>
 </ul>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="figures/nf-core-rnaseq_metro_map_grey_animated.svg" style="width:100.0%" alt="nf-core/rnaseq metro-map: pre-processing, alignment &amp; quantification, post-processing, QC"></p>
+<p><span class="kicker"><strong><code>nf-core/rnaseq</code></strong> — reads → counts</span></p>
+</div><div class="column" style="width:50%;">
+<p><img data-src="figures/nf-core-differentialabundance_metro_map_animated.svg" style="width:100.0%" alt="nf-core/differentialabundance metro-map: data import, differential analysis, functional enrichment, reporting"></p>
+<p><span class="kicker"><strong><code>nf-core/differentialabundance</code></strong> — counts → DE + GSEA</span></p>
+</div></div>
 </section>
-<section id="the-3-step-path" class="slide level2 smaller">
-<h2>The 3-step path</h2>
-<p><span class="kicker">Getting your data in</span></p>
-<ol type="1">
-<li><strong><code>run_nextflow_rnaseq_template.sh</code></strong> — full pipeline: align → DE → GSEA.</li>
-<li><strong><code>build_omic_viewer_project.R</code></strong> — packages it all into one project file.</li>
-<li><strong>Load in app</strong> — seconds.</li>
-</ol>
-<div class="fragment">
-<p><em>(Re-running only the packaging later? <code>run_build_omic_viewer_template.sh</code> skips the pipelines.)</em></p>
-</div>
-</section>
-<section id="section-10" class="slide level2" data-background-image="figures/fig_3step.png" data-background-size="contain" data-background-color="#ffffff">
-<h2></h2>
-</section>
-<section id="section-11" class="slide level2" data-background-image="figures/fig_build_steps.png" data-background-size="contain" data-background-color="#ffffff">
+<section id="section-10" class="slide level2" data-background-image="figures/fig_build_steps.png" data-background-size="contain" data-background-color="#ffffff">
 <h2></h2>
 </section>
 <section id="three-input-files-define-everything" class="slide level2 smaller">
@@ -480,6 +473,9 @@ Joseph Longworth · DII / EMI · LIH
 <li><strong><code>viewer_meta_&lt;PROJECT&gt;.yaml</code></strong></li>
 </ol>
 <p>Then read the <strong>SLURM script</strong> together so each stage is recognisable.</p>
+<div class="fragment">
+<p><strong>Two ready-made prompts</strong> to feed the AI guide live in <strong><code>Example data/</code></strong> — pick your level: <strong><code>Build_text_crude</code></strong> (a messy, casual description) or <strong><code>Build_text_advanced</code></strong> (a realistic Novogene submission sheet with full raw filenames).</p>
+</div>
 <p><strong>We stop before submitting</strong> — running it on the HPC is a task for another day.</p>
 </section>
 <section id="where-does-the-fastq-come-from" class="slide level2 smaller">

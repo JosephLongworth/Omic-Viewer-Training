@@ -196,6 +196,11 @@ files that built the project you've been clicking through.
    - `viewer_meta_<PROJECT>.yaml`
 5. Open the **SLURM script** (`run_nextflow_rnaseq_template.sh`) and read the numbered stages together so you recognise each one.
 
+**Two ready-made prompts** are provided in the **`Example data/`** folder so you don't have to invent an experiment description — paste one into your AI assistant to start the interview. Pick the level that suits you:
+
+- **`Build_text_crude`** — a short, casual, slightly messy description (a couple of small gaps to reason through). Start here.
+- **`Build_text_advanced`** — a realistic Novogene submission sheet with the full raw FASTQ filenames (lane and flowcell tags). Closer to real data; a bit more to untangle.
+
 **We stop before submitting.** Actually running the pipeline on the HPC is a task for another day.
 :::
 

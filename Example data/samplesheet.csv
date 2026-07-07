@@ -1,0 +1,9 @@
+sample,fastq_1,fastq_2,strandedness
+KF107_WT1,/data/home/raw/RNAseq/KF107_WT1_1.fq.gz,/data/home/raw/RNAseq/KF107_WT1_2.fq.gz,auto
+KF107_WT2,/data/home/raw/RNAseq/KF107_WT2_1.fq.gz,/data/home/raw/RNAseq/KF107_WT2_2.fq.gz,auto
+KF107_WT4,/data/home/raw/RNAseq/KF107_WT4_1.fq.gz,/data/home/raw/RNAseq/KF107_WT4_2.fq.gz,auto
+KF107_WT5,/data/home/raw/RNAseq/KF107_WT5_1.fq.gz,/data/home/raw/RNAseq/KF107_WT5_2.fq.gz,auto
+KF107_KO6,/data/home/raw/RNAseq/KF107_KO6_1.fq.gz,/data/home/raw/RNAseq/KF107_KO6_2.fq.gz,auto
+KF107_KO7,/data/home/raw/RNAseq/KF107_KO7_1.fq.gz,/data/home/raw/RNAseq/KF107_KO7_2.fq.gz,auto
+KF107_KO8,/data/home/raw/RNAseq/KF107_KO8_1.fq.gz,/data/home/raw/RNAseq/KF107_KO8_2.fq.gz,auto
+KF107_KO10,/data/home/raw/RNAseq/KF107_KO10_1.fq.gz,/data/home/raw/RNAseq/KF107_KO10_2.fq.gz,auto

@@ -194,19 +194,18 @@ Keep this conceptual. The audience are wet-lab biologists — the goal is that "
   - **`nf-core/differentialabundance`** — DESeq2 + GSEA, driven by your contrasts.
 - Same pipeline, same versions, every time — that's the "reproducible" part.
 
-## The 3-step path {.smaller}
+::: {.columns}
+::: {.column width="50%"}
+![](figures/nf-core-rnaseq_metro_map_grey_animated.svg){fig-alt="nf-core/rnaseq metro-map: pre-processing, alignment & quantification, post-processing, QC" width="100%"}
 
-[Getting your data in]{.kicker}
-
-1. **`run_nextflow_rnaseq_template.sh`** — full pipeline: align → DE → GSEA.
-2. **`build_omic_viewer_project.R`** — packages it all into one project file.
-3. **Load in app** — seconds.
-
-::: {.fragment}
-*(Re-running only the packaging later? `run_build_omic_viewer_template.sh` skips the pipelines.)*
+[**`nf-core/rnaseq`** — reads → counts]{.kicker}
 :::
+::: {.column width="50%"}
+![](figures/nf-core-differentialabundance_metro_map_animated.svg){fig-alt="nf-core/differentialabundance metro-map: data import, differential analysis, functional enrichment, reporting" width="100%"}
 
-## {background-image="figures/fig_3step.png" background-size="contain" background-color="#ffffff"}
+[**`nf-core/differentialabundance`** — counts → DE + GSEA]{.kicker}
+:::
+:::
 
 
 ## {background-image="figures/fig_build_steps.png" background-size="contain" background-color="#ffffff"}
@@ -250,6 +249,10 @@ You'll get a description of a real experiment (**GSE222878**) — in fact **the 
 3. **`viewer_meta_<PROJECT>.yaml`**
 
 Then read the **SLURM script** together so each stage is recognisable.
+
+::: {.fragment}
+**Two ready-made prompts** to feed the AI guide live in **`Example data/`** — pick your level: **`Build_text_crude`** (a messy, casual description) or **`Build_text_advanced`** (a realistic Novogene submission sheet with full raw filenames).
+:::
 
 **We stop before submitting** — running it on the HPC is a task for another day.
 

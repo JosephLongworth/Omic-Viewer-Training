@@ -1,0 +1,42 @@
+Hi — thanks! Here's the info for my RNAseq dataset.
+
+It's paired-end mRNA sequencing from Novogene, mouse CD8 T cells, comparing
+wild-type (WT) vs knockout (KO). 8 samples, two groups. The raw fastqs are on
+the cluster under /data/home/raw/RNAseq/.
+
+Sample submission sheet:
+
+Sample Name   Sample Type   Species        Tissue      Conc (ng/ul)  Volume (ul)
+KF107_WT1     RNA           Mus Musculus   CD8 Tcell    400           20
+KF107_WT2     RNA           Mus Musculus   CD8 Tcell    447           20
+KF107_WT4     RNA           Mus Musculus   CD8 Tcell    259           20
+KF107_WT5     RNA           Mus Musculus   CD8 Tcell    173           20
+KF107_KO6     RNA           Mus Musculus   CD8 Tcell    219           20
+KF107_KO7     RNA           Mus Musculus   CD8 Tcell    188           20
+KF107_KO8     RNA           Mus Musculus   CD8 Tcell    158           20
+KF107_KO10    RNA           Mus Musculus   CD8 Tcell    197           20
+
+And here's what's in the folder (/data/home/raw/RNAseq/):
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12/01/2026     10:28     2283963455 KF107KO6_MKRN250079278-1A_23G757LT3_L4_2.fq.gz
+-a----        12/01/2026     10:29      423846301 KF107WT5_MKRN250079277-1A_237YVVLT4_L6_2.fq.gz
+-a----        12/01/2026     10:30     2084198542 KF107WT4_MKRN250079276-1A_23G757LT3_L4_1.fq.gz
+-a----        12/01/2026     10:28      426261223 KF107WT5_MKRN250079277-1A_237YVVLT4_L6_1.fq.gz
+-a----        12/01/2026     10:27     2407403262 KF107WT1_MKRN250079274-1A_23G757LT3_L4_1.fq.gz
+-a----        12/01/2026     10:25     2603141867 KF107WT2_MKRN250079275-1A_23G757LT3_L4_2.fq.gz
+-a----        12/01/2026     10:31     2157640459 KF107KO7_MKRN250079279-1A_23G757LT3_L4_2.fq.gz
+-a----        12/01/2026     10:22     2254906386 KF107KO10_MKRN250079281-1A_23G757LT3_L4_1.fq.gz
+-a----        12/01/2026     10:32     1968156367 KF107WT5_MKRN250079277-1A_23G757LT3_L4_2.fq.gz
+-a----        12/01/2026     10:21     2579240875 KF107WT2_MKRN250079275-1A_23G757LT3_L4_1.fq.gz
+-a----        12/01/2026     10:31     2115013856 KF107WT4_MKRN250079276-1A_23G757LT3_L4_2.fq.gz
+-a----        12/01/2026     10:20     2321435960 KF107KO8_MKRN250079280-1A_23G757LT3_L4_2.fq.gz
+-a----        12/01/2026     10:26     2130410938 KF107KO7_MKRN250079279-1A_23G757LT3_L4_1.fq.gz
+-a----        12/01/2026     10:27     2254287330 KF107KO6_MKRN250079278-1A_23G757LT3_L4_1.fq.gz
+-a----        12/01/2026     10:24     2284734831 KF107KO10_MKRN250079281-1A_23G757LT3_L4_2.fq.gz
+-a----        12/01/2026     10:17     2296028042 KF107KO8_MKRN250079280-1A_23G757LT3_L4_1.fq.gz
+-a----        12/01/2026     10:19     2427207893 KF107WT1_MKRN250079274-1A_23G757LT3_L4_2.fq.gz
+-a----        12/01/2026     10:32     1941489404 KF107WT5_MKRN250079277-1A_23G757LT3_L4_1.fq.gz
+
+Can you build me a samplesheet from this? Let me know if anything's ambiguous.

@@ -1,2 +1,3 @@
 omic_viewer_training_bundle/omic_viewer_training_files/libs/*
 Docker_access/omic-viewer.tar.gz
+SRAmetadb.sqlite
